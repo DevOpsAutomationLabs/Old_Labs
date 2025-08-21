@@ -1,0 +1,691 @@
+{
+    "name": "apache-tomcat",
+    "description": "",
+    "created": 1650376290238,
+    "componentType": "STANDARD",
+    "ignoreQualifiers": 0,
+    "importAutomatically": false,
+    "useVfs": true,
+    "active": true,
+    "deleted": false,
+    "defaultVersionType": "FULL",
+    "cleanupDaysToKeep": 0,
+    "cleanupCountToKeep": 0,
+    "sourceConfigPluginName": "File System (Versioned)",
+    "envPropDefs": [],
+    "resPropDefs": [],
+    "versionPropDefs": [],
+    "propSheetGroup": {"propSheets": [
+        {
+            "name": "FileSystemVersionedComponentProperties",
+            "properties": [
+                {
+                    "name": "saveFileExecuteBits",
+                    "value": "false",
+                    "description": "",
+                    "secure": false
+                },
+                {
+                    "name": "extensions",
+                    "description": "",
+                    "secure": false
+                },
+                {
+                    "name": "includes",
+                    "description": "",
+                    "secure": false
+                },
+                {
+                    "name": "excludes",
+                    "description": "",
+                    "secure": false
+                },
+                {
+                    "name": "basePath",
+                    "value": "\/home\/JPetStore\/shared\/apache-tomcat",
+                    "description": "",
+                    "secure": false
+                }
+            ]
+        },
+        {
+            "name": "template",
+            "properties": []
+        },
+        {
+            "name": "custom",
+            "properties": []
+        }
+    ]},
+    "processes": [
+        {
+            "name": "deploy",
+            "description": "",
+            "defaultWorkingDir": "${p:resource\/work.dir}\/${p:component.name}",
+            "takesVersion": true,
+            "inventoryActionType": "ADD",
+            "status": "Active",
+            "configActionType": "ADD",
+            "active": true,
+            "path": "components\/1804217a-fd08-cac2-c91f-8a8df6dd1da3\/processes\/1804217a-fe5c-cb76-93b4-24b470d055b4",
+            "deleted": false,
+            "propDefs": [],
+            "rootActivity": {
+                "edges": [
+                    {
+                        "to": "0a8944f0b24fb35db267f98b0edd55",
+                        "from": "Ansible - Install Tomcat",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Ansible - Install Tomcat",
+                        "from": "Download Artifacts",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Download Artifacts",
+                        "type": "ALWAYS",
+                        "value": ""
+                    }
+                ],
+                "offsets": [
+                    {
+                        "name": "0a8944f0b24fb35db267f98b0edd55",
+                        "x": -5,
+                        "y": 550,
+                        "h": 90,
+                        "w": 130
+                    },
+                    {
+                        "name": "Download Artifacts",
+                        "x": -90,
+                        "y": 190,
+                        "h": 80,
+                        "w": 300
+                    },
+                    {
+                        "name": "Ansible - Install Tomcat",
+                        "x": -80,
+                        "y": 370,
+                        "h": 80,
+                        "w": 280
+                    }
+                ],
+                "layoutMode": "auto",
+                "type": "graph",
+                "name": "1d19cce4-47f7-48a0-9a24-e7e6ebae27d7",
+                "children": [
+                    {
+                        "type": "finish",
+                        "name": "0a8944f0b24fb35db267f98b0edd55",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 40,
+                        "commandName": "Download Artifacts",
+                        "pluginName": "UrbanCode Deploy Versioned File Storage",
+                        "pluginId": "com.urbancode.plugin.VFS",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "directoryOffset": ".",
+                            "artifactSetBaseDir": "",
+                            "fileIncludePatterns": "**\/*",
+                            "fileExcludePatterns": "",
+                            "syncMode": "true",
+                            "handleIncrementalVersions": "false",
+                            "fullVerification": "true",
+                            "setFileExecuteBits": "false",
+                            "verifyFileIntegrity": "false",
+                            "charset": "",
+                            "versionId": "${p:version.id}",
+                            "versionType": "${p:version.type}",
+                            "serverUrl": "${p:server.url}",
+                            "compId": "${p:component.id}",
+                            "resId": "${p:resource.id}",
+                            "envId": "${p:environment.id}",
+                            "maxMemory": "1G",
+                            "label": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Download Artifacts",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 53,
+                        "commandName": "AShell",
+                        "pluginName": "AnsibleToolkit",
+                        "pluginId": "com.urbancode.air.plugin.AnsibleToolkit",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {"script": "- name: create webserver directory if not exists\n  file:\n    path: ${p:environment\/tomcat.home}\n    state: directory\n    recurse: yes\n      \n- name: unzip apache tomcat archive\n  unarchive:\n    src: apache-tomcat-${p:version.name}.tar.gz\n    dest: .\n    creates: apache-tomcat-${p:version.name}\n    remote_src: yes\n- name: copy to target directory\n  copy: \n    src: apache-tomcat-${p:version.name}\/\n    dest:  ${p:environment\/tomcat.home}\n    remote_src: yes\n- name: change non ssl ports in server.xml\n  replace:\n    path: ${p:environment\/webserver.directory}\/${p:environment\/env-pre}-apache-tomcat\/conf\/server.xml\n    regexp: \"8080\" \n    replace: ${p:environment\/tomcat.port}\n\n- name: manage tomcat user\n  blockinfile:\n    path: ${p:environment\/webserver.directory}\/${p:environment\/env-pre}-apache-tomcat\/conf\/tomcat-users.xml\n    marker: \"<!-- {mark} ANSIBLE MANAGED BLOCK -->\"\n    insertbefore: \"<\/tomcat-users>\"\n    block: |\n \n      <role rolename=\"tomcat\"\/>\n      <role rolename=\"role1\"\/>\n      <role rolename=\"manager\"\/>\n      <role rolename=\"manager-gui\"\/>\n      <role rolename=\"manager-script\"\/>\n      <role rolename=\"manager-jmx\"\/>\n      <role rolename=\"manager-status\"\/>\n      <user username=\"demo\" password=\"demo\" roles=\"manager,manager-gui,manager-script,manager-jmx,manager-status\"\/>\n      <user username=\"tomcat\" password=\"tomcat\" roles=\"tomcat\"\/>\n      <user username=\"both\" password=\"tomcat\" roles=\"tomcat,role1\"\/>\n      <user username=\"role1\" password=\"tomcat\" roles=\"role1\"\/>\n    "},
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Ansible - Install Tomcat",
+                        "children": []
+                    }
+                ]
+            }
+        },
+        {
+            "name": "deploy (copy)",
+            "description": "",
+            "defaultWorkingDir": "${p:resource\/work.dir}\/${p:component.name}",
+            "takesVersion": true,
+            "inventoryActionType": "ADD",
+            "status": "Active",
+            "configActionType": "ADD",
+            "active": true,
+            "path": "components\/1804217a-fd08-cac2-c91f-8a8df6dd1da3\/processes\/1804217a-fecd-f6dc-7354-e67b563d1f62",
+            "deleted": false,
+            "propDefs": [],
+            "rootActivity": {
+                "edges": [
+                    {
+                        "to": "Download Artifacts",
+                        "type": "ALWAYS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Copy to tomcat-home",
+                        "from": "Unarchive",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "provide tomcat-users.xml",
+                        "from": "change non ssl ports in server.xml",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "create webserver directory if not exists",
+                        "from": "Download Artifacts",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "make sh executable",
+                        "from": "Copy to tomcat-home",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "0a8944f0b24fb35db267f98b0edd55",
+                        "from": "provide tomcat-users.xml",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "change non ssl ports in server.xml",
+                        "from": "make sh executable",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Unarchive",
+                        "from": "create webserver directory if not exists",
+                        "type": "SUCCESS",
+                        "value": ""
+                    }
+                ],
+                "offsets": [
+                    {
+                        "name": "Unarchive",
+                        "x": -75,
+                        "y": 440,
+                        "h": 100,
+                        "w": 290
+                    },
+                    {
+                        "name": "Download Artifacts",
+                        "x": -125,
+                        "y": 140,
+                        "h": 100,
+                        "w": 390
+                    },
+                    {
+                        "name": "change non ssl ports in server.xml",
+                        "x": -175,
+                        "y": 890,
+                        "h": 100,
+                        "w": 490
+                    },
+                    {
+                        "name": "make sh executable",
+                        "x": -95,
+                        "y": 740,
+                        "h": 100,
+                        "w": 330
+                    },
+                    {
+                        "name": "provide tomcat-users.xml",
+                        "x": -125,
+                        "y": 1040,
+                        "h": 100,
+                        "w": 390
+                    },
+                    {
+                        "name": "0a8944f0b24fb35db267f98b0edd55",
+                        "x": -5,
+                        "y": 1190,
+                        "h": 90,
+                        "w": 150
+                    },
+                    {
+                        "name": "Copy to tomcat-home",
+                        "x": -105,
+                        "y": 590,
+                        "h": 100,
+                        "w": 350
+                    },
+                    {
+                        "name": "create webserver directory if not exists",
+                        "x": -200,
+                        "y": 290,
+                        "h": 100,
+                        "w": 540
+                    }
+                ],
+                "layoutMode": "auto",
+                "type": "graph",
+                "name": "4ff94df6-ec89-4a90-b6aa-6b26719a5385",
+                "children": [
+                    {
+                        "type": "finish",
+                        "name": "0a8944f0b24fb35db267f98b0edd55",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 40,
+                        "commandName": "Download Artifacts",
+                        "pluginName": "UrbanCode Deploy Versioned File Storage",
+                        "pluginId": "com.urbancode.plugin.VFS",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "directoryOffset": ".",
+                            "artifactSetBaseDir": "",
+                            "fileIncludePatterns": "**\/*",
+                            "fileExcludePatterns": "",
+                            "syncMode": "true",
+                            "handleIncrementalVersions": "false",
+                            "fullVerification": "true",
+                            "setFileExecuteBits": "false",
+                            "verifyFileIntegrity": "false",
+                            "charset": "",
+                            "versionId": "${p:version.id}",
+                            "versionType": "${p:version.type}",
+                            "serverUrl": "${p:server.url}",
+                            "compId": "${p:component.id}",
+                            "resId": "${p:resource.id}",
+                            "envId": "${p:environment.id}",
+                            "maxMemory": "1G",
+                            "label": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Download Artifacts",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 53,
+                        "commandName": "Unarchive",
+                        "pluginName": "AnsibleToolkit",
+                        "pluginId": "com.urbancode.air.plugin.AnsibleToolkit",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "src": "apache-tomcat-${p:version.name}.tar.gz",
+                            "dest": ".",
+                            "copy": "",
+                            "creates": "apache-tomcat-${p:version.name}",
+                            "owner": "",
+                            "group": "",
+                            "become": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Unarchive",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 53,
+                        "commandName": "File",
+                        "pluginName": "AnsibleToolkit",
+                        "pluginId": "com.urbancode.air.plugin.AnsibleToolkit",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "path": "${p:environment\/tomcat.home}",
+                            "recurse": "yes",
+                            "src": "",
+                            "dest": "",
+                            "state": "directory",
+                            "owner": "",
+                            "group": "",
+                            "mode": "",
+                            "with_items": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "create webserver directory if not exists",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 53,
+                        "commandName": "AShell",
+                        "pluginName": "AnsibleToolkit",
+                        "pluginId": "com.urbancode.air.plugin.AnsibleToolkit",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {"script": "  - name: change non ssl ports in server.xml\n    replace:\n      path: ${p:environment\/webserver.directory}\/${p:environment\/env-pre}-apache-tomcat\/conf\/server.xml\n      regexp: \"8080\" \n      replace: ${p:environment\/tomcat.port}"},
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "change non ssl ports in server.xml",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 53,
+                        "commandName": "AShell",
+                        "pluginName": "AnsibleToolkit",
+                        "pluginId": "com.urbancode.air.plugin.AnsibleToolkit",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {"script": "  - name: manage tomcat user\n    blockinfile:\n      path: ${p:environment\/webserver.directory}\/${p:environment\/env-pre}-apache-tomcat\/conf\/tomcat-users.xml\n      marker: \"<!-- {mark} ANSIBLE MANAGED BLOCK -->\"\n      insertbefore: \"<\/tomcat-users>\"\n      block: |\n              \t<role rolename=\"tomcat\"\/>\n                <role rolename=\"role1\"\/>\n                <role rolename=\"manager\"\/>\n                <role rolename=\"manager-gui\"\/>\n                <role rolename=\"manager-script\"\/>\n                <role rolename=\"manager-jmx\"\/>\n                <role rolename=\"manager-status\"\/>\n                <user username=\"demo\" password=\"demo\" roles=\"manager,manager-gui,manager-script,manager-jmx,manager-sta$\n                <user username=\"tomcat\" password=\"tomcat\" roles=\"tomcat\"\/>\n                <user username=\"both\" password=\"tomcat\" roles=\"tomcat,role1\"\/>\n                <user username=\"role1\" password=\"tomcat\" roles=\"role1\"\/>\n"},
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "provide tomcat-users.xml",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 86,
+                        "commandName": "Copy Directory",
+                        "pluginName": "File Utils",
+                        "pluginId": "com.urbancode.air.plugin.FileUtils",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "sourceDir": "apache-tomcat-${p:version.name}",
+                            "destDirList": "${p:environment\/tomcat.home}",
+                            "includes": "**\/*",
+                            "excludes": "",
+                            "mapperRules": "",
+                            "force": "false",
+                            "flatten": "false",
+                            "preserveLastModified": "false",
+                            "failOnError": "true"
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Copy to tomcat-home",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "workingDir": "${p:environment\/tomcat.home}\/bin",
+                        "pluginVersion": 11,
+                        "commandName": "Shell",
+                        "pluginName": "Shell",
+                        "pluginId": "com.urbancode.air.plugin.Shell",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "directoryOffset": ".",
+                            "shellInterpreter": "",
+                            "scriptBody": "chmod +x *.sh",
+                            "runAsDaemon": "false",
+                            "outputFile": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "make sh executable",
+                        "children": []
+                    }
+                ]
+            }
+        },
+        {
+            "name": "uninstall",
+            "description": "",
+            "defaultWorkingDir": "${p:resource\/work.dir}\/${p:component.name}",
+            "takesVersion": true,
+            "inventoryActionType": "REMOVE",
+            "status": "Active",
+            "active": true,
+            "path": "components\/1804217a-fd08-cac2-c91f-8a8df6dd1da3\/processes\/1804c76c-c9b4-2bf0-5ee0-fd629a96fc86",
+            "deleted": false,
+            "propDefs": [],
+            "rootActivity": {
+                "edges": [
+                    {
+                        "to": "Delete Files and Directories",
+                        "from": "Stop Tomcat",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "a0548fde192a79388e368b2b03611f",
+                        "from": "Delete Files and Directories",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "50c82f7862f335542ee0ec290a2880",
+                        "from": "a0548fde192a79388e368b2b03611f",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Stop Tomcat",
+                        "type": "ALWAYS",
+                        "value": ""
+                    }
+                ],
+                "offsets": [
+                    {
+                        "name": "a0548fde192a79388e368b2b03611f",
+                        "x": -75,
+                        "y": 495,
+                        "h": 90,
+                        "w": 280
+                    },
+                    {
+                        "name": "50c82f7862f335542ee0ec290a2880",
+                        "x": -5,
+                        "y": 660,
+                        "h": 90,
+                        "w": 140
+                    },
+                    {
+                        "name": "Stop Tomcat",
+                        "x": -75,
+                        "y": 165,
+                        "h": 90,
+                        "w": 280
+                    },
+                    {
+                        "name": "Delete Files and Directories",
+                        "x": -150,
+                        "y": 330,
+                        "h": 90,
+                        "w": 430
+                    }
+                ],
+                "layoutMode": "auto",
+                "type": "graph",
+                "name": "29d01703-1ebc-41eb-93d4-4435484c4d1d",
+                "children": [
+                    {
+                        "type": "finish",
+                        "name": "50c82f7862f335542ee0ec290a2880",
+                        "children": []
+                    },
+                    {
+                        "status": "Active",
+                        "type": "removeResourceInventory",
+                        "name": "a0548fde192a79388e368b2b03611f",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 7,
+                        "commandName": "Stop Tomcat",
+                        "pluginName": "Tomcat",
+                        "pluginId": "com.urbancode.air.plugin.Tomcat",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "launcherLocation": "${p:environment\/tomcat.stop}",
+                            "options": "",
+                            "timeout": "60",
+                            "port": "${p:environment\/tomcat.port}",
+                            "hostname": "",
+                            "catalinaBase": "",
+                            "catalinaHome": "",
+                            "javaHome": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Stop Tomcat",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 86,
+                        "commandName": "Delete Files and Directories",
+                        "pluginName": "File Utils",
+                        "pluginId": "com.urbancode.air.plugin.FileUtils",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "baseDir": "${p:environment\/tomcat.home}",
+                            "includes": "**\/*",
+                            "excludes": "",
+                            "followSymlinks": "false",
+                            "caseSensitive": "true"
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Delete Files and Directories",
+                        "children": []
+                    }
+                ]
+            }
+        }
+    ],
+    "configTemplates": [],
+    "genericProcesses": [],
+    "teamMappings": [],
+    "tags": []
+}

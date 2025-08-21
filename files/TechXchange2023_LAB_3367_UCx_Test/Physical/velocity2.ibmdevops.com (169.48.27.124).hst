@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<editableResource createdTimestamp="1691543311627" createdUser="win10"
+    id="-f0891de:189d7d4e2b1:-7e71"
+    selfDescribing="velocity2.ibmdevops.com (169.48.27.124)"
+    type="host_machine_resource" updatedTimestamp="1691543311627"
+    updatedUser="win10" version="1.0">
+    <loggingConfiguration debug="false" resultWriterLoggingLevel="FULL" writeStubEventsToDB="false"/>
+    <resourceConfig host_address="169.48.27.124" user_host_name="velocity2.ibmdevops.com">
+        <roles>
+            <identity name="ssh" port="22"/>
+        </roles>
+    </resourceConfig>
+</editableResource>

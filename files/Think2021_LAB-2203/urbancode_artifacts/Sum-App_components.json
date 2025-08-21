@@ -1,0 +1,738 @@
+[
+    {
+        "name": "Sum-App-WAR",
+        "description": "",
+        "created": 1619667141006,
+        "componentType": "STANDARD",
+        "ignoreQualifiers": 0,
+        "importAutomatically": false,
+        "useVfs": true,
+        "active": true,
+        "deleted": false,
+        "defaultVersionType": "FULL",
+        "cleanupDaysToKeep": 0,
+        "cleanupCountToKeep": 0,
+        "envPropDefs": [],
+        "resPropDefs": [],
+        "versionPropDefs": [],
+        "propSheetGroup": {"propSheets": [
+            {
+                "name": "custom",
+                "properties": [{
+                    "name": "LIBERTY_HOME",
+                    "value": "\/opt\/IBM\/liberty",
+                    "description": "",
+                    "secure": false
+                }]
+            },
+            {
+                "name": "template",
+                "properties": []
+            }
+        ]},
+        "processes": [{
+            "name": "Deploy-WAR",
+            "description": "",
+            "defaultWorkingDir": "${p:resource\/work.dir}\/${p:component.name}",
+            "takesVersion": true,
+            "inventoryActionType": "ADD",
+            "status": "Active",
+            "configActionType": "ADD",
+            "active": true,
+            "path": "components\/1791baf4-1a45-75b1-c166-7920275b38a9\/processes\/1791baf4-1b58-b378-3d38-9ddebd051c88",
+            "deleted": false,
+            "propDefs": [],
+            "rootActivity": {
+                "edges": [
+                    {
+                        "to": "20ffb51aeb5c15031b97d61f6347e9",
+                        "from": "Start Server",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Start Server",
+                        "from": "Create File",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Download Artifacts",
+                        "type": "ALWAYS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Stop Server",
+                        "from": "Download Artifacts",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Create File",
+                        "from": "Stop Server",
+                        "type": "ALWAYS",
+                        "value": ""
+                    }
+                ],
+                "offsets": [
+                    {
+                        "name": "Stop Server",
+                        "x": -75,
+                        "y": 280,
+                        "h": 90,
+                        "w": 280
+                    },
+                    {
+                        "name": "Start Server",
+                        "x": -75,
+                        "y": 560,
+                        "h": 90,
+                        "w": 280
+                    },
+                    {
+                        "name": "20ffb51aeb5c15031b97d61f6347e9",
+                        "x": -5,
+                        "y": 700,
+                        "h": 90,
+                        "w": 140
+                    },
+                    {
+                        "name": "Create File",
+                        "x": -70,
+                        "y": 420,
+                        "h": 90,
+                        "w": 270
+                    },
+                    {
+                        "name": "Download Artifacts",
+                        "x": -110,
+                        "y": 140,
+                        "h": 90,
+                        "w": 350
+                    }
+                ],
+                "layoutMode": "auto",
+                "type": "graph",
+                "name": "3846c190-64d5-43eb-b7cf-4ebd02519ae1",
+                "children": [
+                    {
+                        "type": "finish",
+                        "name": "20ffb51aeb5c15031b97d61f6347e9",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 21,
+                        "commandName": "Stop Server",
+                        "pluginName": "WebSphere Liberty",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "server": "defaultServer",
+                            "wlpHome": "${p:LIBERTY_HOME}\/wlp",
+                            "wlpUserDir": "",
+                            "serverHost": "",
+                            "controllerHostName": "",
+                            "controllerPort": "",
+                            "adminUser": "",
+                            "adminPassword": "",
+                            "trustStorePath": "",
+                            "trustStorePassword": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Stop Server",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "workingDir": "${p:LIBERTY_HOME}\/wlp\/usr\/servers\/defaultServer",
+                        "pluginVersion": 79,
+                        "commandName": "Create File",
+                        "pluginName": "File Utils",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "file": "server.xml",
+                            "contents": "<server description=\"new server\">\n    <!-- Enable features -->\n    <featureManager>\n        <feature>webProfile-8.0<\/feature>\n        <feature>localConnector-1.0<\/feature>\n        <feature>javaMail-1.6<\/feature>\n    <\/featureManager>\n    <!-- To access this server from a remote client add a host attribute to the following element, e.g. host=\"*\" -->\n    <httpEndpoint host=\"*\" httpPort=\"9080\" httpsPort=\"9444\" id=\"defaultHttpEndpoint\"\/>\n    <!-- Automatically expand WAR files and EAR files -->\n    <applicationManager autoExpand=\"true\"\/>\n    <applicationMonitor updateTrigger=\"mbean\"\/>\n    <!-- <webApplication contextRoot=\"sumapp\" id=\"sum-app\" location=\"sumapp.war\" name=\"sum-app\"\/> -->\n<\/server>",
+                            "overwrite": "true",
+                            "customEncoding": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Create File",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 21,
+                        "commandName": "Start Server",
+                        "pluginName": "WebSphere Liberty",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "server": "defaultServer",
+                            "wlpHome": "${p:LIBERTY_HOME}\/wlp",
+                            "wlpUserDir": "",
+                            "serverHost": "",
+                            "controllerHostName": "",
+                            "controllerPort": "",
+                            "adminUser": "",
+                            "adminPassword": "",
+                            "trustStorePath": "",
+                            "trustStorePassword": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Start Server",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 37,
+                        "commandName": "Download Artifacts",
+                        "pluginName": "UrbanCode Deploy Versioned File Storage",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "directoryOffset": ".",
+                            "artifactSetBaseDir": "",
+                            "fileIncludePatterns": "**\/*",
+                            "fileExcludePatterns": "",
+                            "syncMode": "FULL",
+                            "handleIncrementalVersions": "false",
+                            "fullVerification": "true",
+                            "setFileExecuteBits": "false",
+                            "verifyFileIntegrity": "false",
+                            "charset": "",
+                            "versionId": "${p:version.id}",
+                            "versionType": "${p:version.type}",
+                            "serverUrl": "${p:server.url}",
+                            "compId": "${p:component.id}",
+                            "resId": "${p:resource.id}",
+                            "envId": "${p:environment.id}",
+                            "maxMemory": "1G",
+                            "label": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Download Artifacts",
+                        "children": []
+                    }
+                ]
+            }
+        }],
+        "configTemplates": [],
+        "genericProcesses": [],
+        "teamMappings": [],
+        "tags": [{
+            "id": "179101f0-a4d8-405b-79f6-6726b735ccc1",
+            "name": "WebSphere Liberty",
+            "color": "#7F1C7D",
+            "description": "",
+            "objectType": "Component"
+        }]
+    },
+    {
+        "name": "Sum-App-SmokeTest",
+        "description": "",
+        "created": 1619667173705,
+        "componentType": "STANDARD",
+        "ignoreQualifiers": 0,
+        "importAutomatically": false,
+        "useVfs": false,
+        "active": true,
+        "deleted": false,
+        "defaultVersionType": "FULL",
+        "cleanupDaysToKeep": 0,
+        "cleanupCountToKeep": 0,
+        "envPropDefs": [],
+        "resPropDefs": [],
+        "versionPropDefs": [],
+        "propSheetGroup": {"propSheets": [
+            {
+                "name": "template",
+                "properties": []
+            },
+            {
+                "name": "custom",
+                "properties": []
+            }
+        ]},
+        "processes": [{
+            "name": "Run SmokeTest",
+            "description": "",
+            "defaultWorkingDir": "${p:resource\/work.dir}\/${p:component.name}",
+            "takesVersion": false,
+            "status": "",
+            "active": true,
+            "path": "components\/1791bafc-15f3-64ec-2797-e6910cddfa3f\/processes\/1791bafc-16d1-6762-9829-08fe2bc7812c",
+            "deleted": false,
+            "propDefs": [],
+            "rootActivity": {
+                "edges": [
+                    {
+                        "to": "c453f6e5f3d618150a78a87c751a47",
+                        "from": "Perform HTTP GET Request",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Perform HTTP GET Request",
+                        "type": "ALWAYS",
+                        "value": ""
+                    }
+                ],
+                "offsets": [
+                    {
+                        "name": "Perform HTTP GET Request",
+                        "x": -85,
+                        "y": 230,
+                        "h": 70,
+                        "w": 280
+                    },
+                    {
+                        "name": "c453f6e5f3d618150a78a87c751a47",
+                        "x": -5,
+                        "y": 450,
+                        "h": 80,
+                        "w": 120
+                    }
+                ],
+                "layoutMode": "auto",
+                "type": "graph",
+                "name": "476fb405-01bd-420a-8798-b00591359810",
+                "children": [
+                    {
+                        "type": "finish",
+                        "name": "c453f6e5f3d618150a78a87c751a47",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 9,
+                        "commandName": "Shell",
+                        "pluginName": "Shell",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "directoryOffset": ".",
+                            "shellInterpreter": "",
+                            "scriptBody": "#curl --write-out '%{http_code}' --silent --output \/dev\/null http:\/\/guu.ocp.ibm.edu:9080\ncurl --write-out 'Response=%{http_code}' http:\/\/guu.ocp.ibm.edu:9080\n",
+                            "runAsDaemon": "false",
+                            "outputFile": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Perform HTTP GET Request",
+                        "children": []
+                    }
+                ]
+            }
+        }],
+        "configTemplates": [],
+        "genericProcesses": [],
+        "teamMappings": [],
+        "tags": [{
+            "id": "179101f0-a4d8-405b-79f6-6726b735ccc1",
+            "name": "WebSphere Liberty",
+            "color": "#7F1C7D",
+            "description": "",
+            "objectType": "Component"
+        }]
+    },
+    {
+        "name": "Sum-App-API",
+        "description": "",
+        "created": 1620169232188,
+        "componentType": "STANDARD",
+        "ignoreQualifiers": 0,
+        "importAutomatically": false,
+        "useVfs": true,
+        "active": true,
+        "deleted": false,
+        "defaultVersionType": "FULL",
+        "cleanupDaysToKeep": 0,
+        "cleanupCountToKeep": 0,
+        "sourceConfigPluginName": "File System (Versioned)",
+        "envPropDefs": [],
+        "resPropDefs": [],
+        "versionPropDefs": [],
+        "propSheetGroup": {"propSheets": [
+            {
+                "name": "template",
+                "properties": []
+            },
+            {
+                "name": "custom",
+                "properties": [{
+                    "name": "LIBERTY_HOME",
+                    "value": "\/opt\/IBM\/liberty",
+                    "description": "",
+                    "secure": false
+                }]
+            },
+            {
+                "name": "FileSystemVersionedComponentProperties",
+                "properties": [
+                    {
+                        "name": "saveFileExecuteBits",
+                        "value": "false",
+                        "description": "",
+                        "secure": false
+                    },
+                    {
+                        "name": "extensions",
+                        "description": "",
+                        "secure": false
+                    },
+                    {
+                        "name": "includes",
+                        "description": "",
+                        "secure": false
+                    },
+                    {
+                        "name": "excludes",
+                        "description": "",
+                        "secure": false
+                    },
+                    {
+                        "name": "basePath",
+                        "value": "\/tmp\/sumapp-api",
+                        "description": "",
+                        "secure": false
+                    }
+                ]
+            }
+        ]},
+        "processes": [{
+            "name": "Deploy-API",
+            "description": "",
+            "defaultWorkingDir": "${p:resource\/work.dir}\/${p:component.name}",
+            "takesVersion": true,
+            "inventoryActionType": "ADD",
+            "status": "Active",
+            "configActionType": "ADD",
+            "active": true,
+            "path": "components\/179399c8-f4ca-75cc-31bb-ad9005d236d1\/processes\/179399eb-91d3-f35d-2daa-4d44782dcd8d",
+            "deleted": false,
+            "propDefs": [],
+            "rootActivity": {
+                "edges": [
+                    {
+                        "to": "dafb21eeacd177c296e5b9b72ae04e",
+                        "from": "Start Server",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Start Server",
+                        "from": "Install or Update Applications with Dropins",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Download Artifacts",
+                        "type": "ALWAYS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Install or Update Applications with Dropins",
+                        "from": "Stop Server",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Start Server",
+                        "from": "Create File",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Create File",
+                        "from": "Stop Server",
+                        "type": "SUCCESS",
+                        "value": ""
+                    },
+                    {
+                        "to": "Stop Server",
+                        "from": "Download Artifacts",
+                        "type": "SUCCESS",
+                        "value": ""
+                    }
+                ],
+                "offsets": [
+                    {
+                        "name": "Download Artifacts",
+                        "x": -110,
+                        "y": 140,
+                        "h": 90,
+                        "w": 350
+                    },
+                    {
+                        "name": "Create File",
+                        "x": -299.76794695930494,
+                        "y": 420,
+                        "h": 90,
+                        "w": 270
+                    },
+                    {
+                        "name": "dafb21eeacd177c296e5b9b72ae04e",
+                        "x": -6.311156835848124,
+                        "y": 700,
+                        "h": 90,
+                        "w": 140
+                    },
+                    {
+                        "name": "Install or Update Applications with Dropins",
+                        "x": 0.23205304069506383,
+                        "y": 420,
+                        "h": 90,
+                        "w": 580
+                    },
+                    {
+                        "name": "Start Server",
+                        "x": -76.31115683584812,
+                        "y": 560,
+                        "h": 90,
+                        "w": 280
+                    },
+                    {
+                        "name": "Stop Server",
+                        "x": -76.13397347965247,
+                        "y": 280,
+                        "h": 90,
+                        "w": 280
+                    }
+                ],
+                "layoutMode": "auto",
+                "type": "graph",
+                "name": "c6199dd8-23cf-4294-8574-c560059f8b55",
+                "children": [
+                    {
+                        "type": "finish",
+                        "name": "dafb21eeacd177c296e5b9b72ae04e",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 37,
+                        "commandName": "Download Artifacts",
+                        "pluginName": "UrbanCode Deploy Versioned File Storage",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "directoryOffset": ".",
+                            "artifactSetBaseDir": "",
+                            "fileIncludePatterns": "**\/*",
+                            "fileExcludePatterns": "",
+                            "syncMode": "FULL",
+                            "handleIncrementalVersions": "false",
+                            "fullVerification": "true",
+                            "setFileExecuteBits": "false",
+                            "verifyFileIntegrity": "false",
+                            "charset": "",
+                            "versionId": "${p:version.id}",
+                            "versionType": "${p:version.type}",
+                            "serverUrl": "${p:server.url}",
+                            "compId": "${p:component.id}",
+                            "resId": "${p:resource.id}",
+                            "envId": "${p:environment.id}",
+                            "maxMemory": "1G",
+                            "label": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Download Artifacts",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 21,
+                        "commandName": "Stop Server",
+                        "pluginName": "WebSphere Liberty",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "server": "apiServer",
+                            "wlpHome": "${p:LIBERTY_HOME}\/wlp",
+                            "wlpUserDir": "",
+                            "serverHost": "",
+                            "controllerHostName": "",
+                            "controllerPort": "",
+                            "adminUser": "",
+                            "adminPassword": "",
+                            "trustStorePath": "",
+                            "trustStorePassword": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Stop Server",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "workingDir": "${p:LIBERTY_HOME}\/wlp\/usr\/servers\/apiServer",
+                        "pluginVersion": 79,
+                        "commandName": "Create File",
+                        "pluginName": "File Utils",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "file": "server.xml",
+                            "contents": "<server description=\"new server\">\n\n     <!-- Enable features -->\n     <featureManager>\n          <feature>jsp-2.2<\/feature>\n     <\/featureManager>\n     \n     <!-- To access this server from a remote client add a host attribute to the following element, e.g. host=\"*\" -->\n     <httpEndpoint id=\"defaultHttpEndpoint\"\n                   host=\"*\"\n                   httpPort=\"9081\"\n                   httpsPort=\"9444\" \/>\n                   \n<\/server>",
+                            "overwrite": "true",
+                            "customEncoding": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Create File",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 21,
+                        "commandName": "Install or Update Applications with Dropins",
+                        "pluginName": "WebSphere Liberty",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "source": "JavaHelloWorldApp.war",
+                            "server": "apiServer",
+                            "wlpHome": "${p:LIBERTY_HOME}\/wlp",
+                            "wlpUserDir": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Install or Update Applications with Dropins",
+                        "children": []
+                    },
+                    {
+                        "allowFailure": false,
+                        "useImpersonation": false,
+                        "showHidden": false,
+                        "impersonationUseSudo": false,
+                        "pluginVersion": 21,
+                        "commandName": "Start Server",
+                        "pluginName": "WebSphere Liberty",
+                        "authTokenRestriction": "20000001-0001-0001-0001-000000000000",
+                        "properties": {
+                            "server": "apiServer",
+                            "wlpHome": "${p:LIBERTY_HOME}\/wlp",
+                            "wlpUserDir": "",
+                            "serverHost": "",
+                            "controllerHostName": "",
+                            "controllerPort": "",
+                            "adminUser": "",
+                            "adminPassword": "",
+                            "trustStorePath": "",
+                            "trustStorePassword": ""
+                        },
+                        "cachedAuthTokenRestriction": {
+                            "name": "System Default",
+                            "description": "Used by default for any plugin steps without a specified token restriction",
+                            "restrictions": [{
+                                "verb": "ALL",
+                                "url": "\/*"
+                            }]
+                        },
+                        "type": "plugin",
+                        "name": "Start Server",
+                        "children": []
+                    }
+                ]
+            }
+        }],
+        "configTemplates": [],
+        "genericProcesses": [],
+        "teamMappings": [],
+        "tags": [{
+            "id": "179101f0-a4d8-405b-79f6-6726b735ccc1",
+            "name": "WebSphere Liberty",
+            "color": "#7F1C7D",
+            "description": "",
+            "objectType": "Component"
+        }]
+    }
+]

@@ -1,0 +1,16 @@
+{
+   "application": "Sum-App",
+   "applicationProcess": "Deploy",
+   "environment": "DEV",
+   "onlyChanged": "false",
+   "versions": [
+      {
+         "version": "latest",
+         "component": "Sum-App-WAR"
+      },
+      {
+         "version": "latest",
+         "component": "Sum-App-API"
+      }
+   ]
+}

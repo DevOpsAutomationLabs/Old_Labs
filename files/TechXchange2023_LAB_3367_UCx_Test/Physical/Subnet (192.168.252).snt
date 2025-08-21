@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<editableResource createdTimestamp="1691695151657" createdUser="win10"
+    id="-5246b004:189e0d628e5:-7d01"
+    selfDescribing="Subnet (192.168.252)" type="sub_net_resource"
+    updatedTimestamp="1691695151657" updatedUser="win10" version="1.0">
+    <loggingConfiguration debug="false" resultWriterLoggingLevel="FULL" writeStubEventsToDB="false"/>
+    <resourceConfig subnet="192.168.252" user_sub_net_name="Subnet"/>
+</editableResource>

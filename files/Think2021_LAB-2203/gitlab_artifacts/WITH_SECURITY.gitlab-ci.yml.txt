@@ -1,0 +1,26 @@
+stages:
+- build
+- test
+
+build_maven:
+  stage: build
+  image: maven:latest
+  artifacts:
+    paths:
+    - target/sumapp.war
+  script:
+  - mvn install
+unit_test:
+  stage: build
+  image: maven:latest
+  script:
+  - mvn test
+sast:
+  stage: test
+include:
+#  - template: Jobs/Code-Quality.gitlab-ci.yml  
+  - template: Jobs/Code-Intelligence.gitlab-ci.yml  
+  - template: Security/License-Scanning.gitlab-ci.yml
+  - template: Security/Dependency-Scanning.gitlab-ci.yml
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml

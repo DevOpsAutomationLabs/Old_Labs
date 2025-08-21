@@ -1,0 +1,5 @@
+---
+download_dir: /tmp/downloads
+files_location: /home/sysadmin/Downloads
+download_online: false
+mysql_port: 3306

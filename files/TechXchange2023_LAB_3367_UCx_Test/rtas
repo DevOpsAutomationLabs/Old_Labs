@@ -1,0 +1,95 @@
+sudo k3s/init.sh -n devops-system \
+  --set-literal passwordSeed=thequickbrownfox \
+  --set signup=false \
+  --set-literal global.ibmImagePullPassword=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJQk0gTWFya2V0cGxhY2UiLCJpYXQiOjE2MTU0NzEzMTgsImp0aSI6ImE5ZTlmMDI4MzQ5MDQwMTU4NzgyYTgzMzkwNDJiOWM1In0.HN-dMN2S7Xx4t2xB0Liaqk7UjglzbVuU00JXtPyLMJY \
+  --set rationalLicenseKeyServer=@10.115.95.188 \
+  --set license=true
+
+
+watch kubectl get pods -n devops-system
+
+kubectl get secret -n devops-system main-keycloak -o jsonpath="{.data.password}" | base64 --decode; echo
+
+https://10.100.1.232/auth/admin/master/console/
+
+
+
+>   --namespace devopsplan \
+>   --set global.imagePullSecret=ibm-entitlement-key \
+>   --set global.domain=[openshift-cluster-dns-name]
+Error: INSTALLATION FAILED: create: failed to create: namespaces "devopsplan" not found
+[sysadmin@bastion ~]$ helm install ibm-devopsplan ibm-helm/ibm-devopsplan-prod   --namespace devops-plan   --set global.imagePullSecret=ibm-entitlement-key   --set global.domain=apps.ocp.ibm.edu --set persistence.ccm.storageClass=nfs-client
+W0626 12:02:32.022437   20500 warnings.go:70] would violate PodSecurity "restricted:v1.24": seccompProfile (pod or containers "init-opensearch", "ibm-devopsplan-prod-dashboards" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+W0626 12:02:32.037736   20500 warnings.go:70] would violate PodSecurity "restricted:v1.24": seccompProfile (pod or containers "init-opensearch", "ibm-devopsplan-prod-logstash" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+W0626 12:02:32.043688   20500 warnings.go:70] would violate PodSecurity "restricted:v1.24": seccompProfile (pod or containers "init-dashboards", "init-opensearch", "ibm-devopsplan-prod-nginx" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+W0626 12:02:32.089891   20500 warnings.go:70] would violate PodSecurity "restricted:v1.24": seccompProfile (pod or container "devopsplan-postgresql" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+W0626 12:02:32.090709   20500 warnings.go:70] would violate PodSecurity "restricted:v1.24": seccompProfile (pod or containers "init-ccm-readiness", "prepare-config-volume", "ibm-devopsplan-prod-analytics" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+W0626 12:02:32.106670   20500 warnings.go:70] would violate PodSecurity "restricted:v1.24": seccompProfile (pod or container "ibm-devopsplan-prod-keycloak" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+W0626 12:02:32.169763   20500 warnings.go:70] would violate PodSecurity "restricted:v1.24": seccompProfile (pod or containers "prepare-volume", "ibm-devopsplan-prod-opensearch" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+W0626 12:02:32.218058   20500 warnings.go:70] would violate PodSecurity "restricted:v1.24": seccompProfile (pod or containers "init-win-install", "init-mykeycloakservice", "init-opensearch", "init-nginx", "prepare-config-volume", "ibm-devopsplan-prod" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+NAME: ibm-devopsplan
+LAST DEPLOYED: Wed Jun 26 12:02:30 2024
+NAMESPACE: devops-plan
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+CHART NAME: ibm-devopsplan-prod
+CHART VERSION: 3.0.0
+APP VERSION: 3.0.0
+
+** Please be patient while the chart is being deployed **
+
+1. Get the ibm-devopsplan-ibm-devopsplan-prod URL by running these commands:
+      https://ibm-devopsplan-ibm-devopsplan-prod.apps.ocp.ibm.edu
+
+   In order to Sign in, You need to pass the trust keycloak certificate using keycloak URL:
+      https://ibm-devopsplan-ibm-devopsplan-prod-keycloak.apps.ocp.ibm.edu
+
+  Note: It takes few minutes all pods to be ready and you can access to ibm-devopsplan-ibm-devopsplan-prod URL.
+        Watch the pods status with: 'kubectl get pods --namespace devops-plan -w '
+
+2. Get the password for "postgres" by running these commands:
+
+  export POSTGRES_PASSWORD=$(kubectl get secret --namespace devops-plan ibm-devopsplan-ibm-devopsplan-prod-db-secret -o jsonpath="{.data.tenant-datastore-password}" | base64 -d)
+  echo $POSTGRES_PASSWORD
+
+
+
+
+   21  oc get pvc
+   22  oc delete pvc  data-devopsplan-postgresql-0  data-ibm-devopsplan-ibm-devopsplan-prod-0 data-ibm-devopsplan-ibm-devopsplan-prod-analytics-0 data-ibm-devopsplan-ibm-devopsplan-prod-keycloak-0
+   23  oc get pvc
+   24  oc delete pvc data-ibm-devopsplan-ibm-devopsplan-prod-opensearch-0 logs-ibm-devopsplan-ibm-devopsplan-prod-0 logs-ibm-devopsplan-ibm-devopsplan-prod-analytics-0
+   25  oc get pvc
+   26  ll
+   27  cat install.sh 
+   28  cat key
+   29  helm install ibm-devopsplan ibm-helm/ibm-devopsplan-prod   --namespace devopsplan   --set global.imagePullSecret=ibm-entitlement-key   --set global.domain=[openshift-cluster-dns-name]
+   30  helm install ibm-devopsplan ibm-helm/ibm-devopsplan-prod   --namespace devops-plan   --set global.imagePullSecret=ibm-entitlement-key   --set global.domain=apps.ocp.ibm.edu --set persistence.ccm.storageClass=nfs-client
+   31  oc get pods
+   32  clear
+   33  oc get pods
+   34  oc describe pods ibm-devopsplan-ibm-devopsplan-prod-analytics-0
+   35  oc get pods
+   36  oc get all
+   37  history
+
+
+
+https://github.com/IBM/charts/blob/master/repo/ibm-helm/ibm-devopsplan-prod.md
+
+
+
+https://console-openshift-console.apps.ocp.ibm.edu/dashboards
+
+oc login --token=sha256~fzdyQQrxYkY41iLZCLjTTrcRHVWJX_aIICH5THZeFyM --server=https://api.ocp.ibm.edu:6443
+
+https://ibm-devopsplan-ibm-devopsplan-prod-keycloak.apps.ocp.ibm.edu/auth/admin/master/console/#/realms/CCM/users
+admin / admin
+
+
+https://ibm-devopsplan-ibm-devopsplan-prod.apps.ocp.ibm.edu/#/ccmweb/login
+dcappon@ca.ibm.com   Think2024!
+
+

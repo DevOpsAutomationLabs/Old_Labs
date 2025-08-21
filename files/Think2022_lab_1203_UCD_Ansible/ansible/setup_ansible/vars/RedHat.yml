@@ -1,0 +1,9 @@
+required_packages:
+  - wget 
+  - yum-utils 
+  - make 
+  - gcc 
+  - openssl-devel 
+  - bzip2-devel 
+  - libffi-devel 
+  - zlib-devel

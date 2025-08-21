@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<editableResource createdTimestamp="1737485724850" createdUser="win10"
+    id="-2bb09bc7:19489a5c1bb:-719a"
+    selfDescribing="Identity Store [%%PROJECT/ROOT_DIRECTORY%%/al.jks]"
+    type="identity_store_resource" updatedTimestamp="1737485724850"
+    updatedUser="win10" version="1.0">
+    <loggingConfiguration debug="false" resultWriterLoggingLevel="FULL" writeStubEventsToDB="false"/>
+    <resourceConfig keystoreUrl="%%PROJECT/ROOT_DIRECTORY%%/al.jks" password="#com.ghc.1!4fae4ADD4464E354A2F97266112155310CB9">
+        <KeyAliases entry0="cn=192.168.156.128.nip.io, o=192.168.156.128.nip.io"/>
+        <KeyPasswords entry0="#com.ghc.1!8c0c"/>
+    </resourceConfig>
+</editableResource>

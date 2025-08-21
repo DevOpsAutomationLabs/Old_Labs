@@ -1,0 +1,16 @@
+---
+demo_target_environment_vars:
+    sit:
+        non_ssl_port: 8085
+        ssl_port: 8445
+    uat:
+        non_ssl_port: 8086
+        ssl_port: 8446
+    dev:
+        non_ssl_port: 8084
+        ssl_port: 8444
+
+jpetstore_db:
+    name: jpetstore
+    user: jpetstore
+    password: jppwd

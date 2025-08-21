@@ -1,0 +1,11 @@
+---
+- name: install prereqs
+  hosts: localhost
+  become: false
+  vars_files:
+    - vars/python_variables.yml
+
+  tasks:
+
+  - ansible.builtin.debug:
+      msg: System {{ python_310 }}

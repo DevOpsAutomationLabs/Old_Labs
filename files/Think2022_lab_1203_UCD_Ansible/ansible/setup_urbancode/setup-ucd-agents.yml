@@ -1,0 +1,95 @@
+---
+# TODO: provide the means for multiple agents on single host also!
+- name: install UCD Agent on target hosts
+  hosts: ucd_agent
+  gather_facts: true
+  become: true
+  tasks:
+
+  - name: include variables
+    ansible.builtin.include_vars:
+      file: group_vars/ucd_server_agent.yml
+
+  - name: create a download directory if not exists
+    become: true
+    ansible.builtin.file:
+      path: "{{ download_dir }}"
+      state: directory
+      recurse: true
+
+  - name: download ucd-agent from server
+    become: true
+    ansible.builtin.get_url:
+      url: "https://{{ ucd_server_hostname }}:{{ install_server_web_https_port }}/tools/{{ ucda_file_name }}"
+      dest: "{{ download_dir }}"
+      mode: 0644
+      validate_certs: false
+    when: download_online
+
+  - name: download ucd-agent from offline location
+    become: true
+    ansible.builtin.copy:
+      src: "{{ files_location }}/{{ ucda_file_name }}"
+      dest: "{{ download_dir }}"
+      mode: 0644
+    when: not download_online
+
+  - name: unzip ucd-agent
+    become: true
+    ansible.builtin.unarchive:
+      src: "{{ download_dir }}/{{ ucda_file_name }}"
+      dest: "{{ download_dir }}"
+      creates: "{{ download_dir }}/{{ ucda_install_dir_name }}"
+      remote_src: true
+
+  - name: update ucd-agent installation properties
+    ansible.builtin.template: src=agent.install.properties.j2 dest="{{ download_dir }}/{{ ucda_install_dir_name }}/install.properties" mode=0644
+    vars:
+      install_agent_home: "{{ install_agent_dir }}"
+      ucda_name: "{{ inventory_hostname_short }}"
+
+  - name: install AGENT silently
+    become: true
+    ansible.builtin.shell: ./install-agent-from-file.sh install.properties
+    register: ucdainstalllog
+    args:
+      chdir: "{{ download_dir }}/{{ ucda_install_dir_name }}"
+      creates: "{{ download_dir }}/{{ ucda_install_dir_name }}/{{ ucda_install_log_name }}"
+
+  - name: create ucdainstall.log
+    ansible.builtin.copy:
+      content: "{{  ucdainstalllog }}"
+      dest: "{{ download_dir }}/{{ ucda_install_dir_name }}/{{ ucda_install_log_name }}"
+      mode: 0644
+
+  - name: update AGENT service properties
+    become: true
+    ansible.builtin.template:
+      src: "{{ ucda_service_file }}.j2"
+      dest: "/etc/systemd/system/{{ ucda_service_file }}"
+      mode: 0644
+    vars:
+      installation_location: "{{ install_agent_dir }}"
+      service_user: "{{ ucda_service_user }}"
+      service_group: "{{ ucda_service_group }}"
+
+  - name: Grant read and execute permissions to AGENT service
+    become: true
+    ansible.builtin.file:
+      path: "/etc/systemd/system/{{ ucda_service_file }}"
+      mode: '0755'
+
+  - name: Change ownership of AGENT installation directory
+    become: true
+    ansible.builtin.file:
+      path: "{{ install_agent_dir }}"
+      owner: "{{ ucda_service_user }}"
+      group: "{{ ucda_service_group }}"
+
+# TODO:use systemd module from ansible!
+  - name: start AGENT service
+    become: true
+    ansible.builtin.service:
+      name: "{{ ucda_service_name }}"
+      enabled: true
+      state: started

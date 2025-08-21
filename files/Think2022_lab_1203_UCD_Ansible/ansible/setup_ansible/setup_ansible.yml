@@ -1,0 +1,8 @@
+---
+
+- hosts: target_hosts 
+  become: yes
+  tasks:
+  - name: install ansible
+    pip:
+      name: ansible

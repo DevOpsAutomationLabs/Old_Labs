@@ -1,0 +1,8 @@
+db.url=jdbc\:mysql\://localhost\:3306/jpetstore_dev
+tomcat.home=/opt/webservers/dev-apache-tomcat
+tomcat.port=8084
+tomcat.start=/opt/webservers/dev-apache-tomcat/bin/startup.sh
+tomcat.stop=/opt/webservers/dev-apache-tomcat/bin/shutdown.sh
+tomcat.url=http\://localhost\:8084
+webserver.directory=/opt/webservers
+env-pre=dev

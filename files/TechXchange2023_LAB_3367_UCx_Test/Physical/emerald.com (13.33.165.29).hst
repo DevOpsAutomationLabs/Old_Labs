@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<editableResource createdTimestamp="1691694996398" createdUser="win10"
+    id="-5246b004:189e0d628e5:-7d90"
+    selfDescribing="emerald.com (13.33.165.29)"
+    type="host_machine_resource" updatedTimestamp="1691694996398"
+    updatedUser="win10" version="1.0">
+    <loggingConfiguration debug="false" resultWriterLoggingLevel="FULL" writeStubEventsToDB="false"/>
+    <resourceConfig host_address="13.33.165.29" user_host_name="emerald.com">
+        <roles>
+            <identity name="ssh" port="22"/>
+        </roles>
+    </resourceConfig>
+</editableResource>

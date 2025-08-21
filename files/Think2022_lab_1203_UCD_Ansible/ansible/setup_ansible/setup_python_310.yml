@@ -1,0 +1,70 @@
+---
+- name: install prereqs
+  hosts: target_hosts
+  become: true
+  vars_files:
+    - vars/python_variables.yml
+
+  tasks:
+
+  - name: load os specific variables 
+    include_vars: "{{ lookup('first_found', params) }}"
+    vars:
+      params:
+        files:
+          - '{{ ansible_distribution }}.yml'
+          - '{{ ansible_os_family }}.yml'
+        paths:
+          - 'vars'
+
+  - name: verify that prereqs are installed
+    package: 
+      name: "{{ required_packages }}"
+      state: present
+
+
+  - name: "{{ python_310.version }} | Check that {{ python_310.version }} is still not installed"
+    become: true
+    stat: path="{{ python_310.bin }}"
+    register: already_installed
+    ignore_errors: True
+
+  - name: "{{ python_310.version }} | Download"
+    get_url:
+      url="{{ python_310.url }}"
+      dest="{{ python_310.tar_file }}"
+      checksum="md5:{{ python_310.md5 }}"
+    when: should_install and not already_installed.stat.exists
+
+  - name: "{{ python_310.version }} | Uncompress"
+    unarchive:
+      src={{ python_310.tar_file }}
+      dest=/tmp
+      copy=no
+      creates="{{ python_310.sources }}"
+    when: should_install and not already_installed.stat.exists
+
+  - name: "{{ python_310.version }} | Compile and install"
+    become: true
+    command: "{{ item }}"
+    args:
+      chdir: "{{ python_310.sources }}"
+    with_items:
+      - "./configure --enable-optimizations --prefix {{ python_310.install }}"
+      - make
+      - make install
+    when: should_install and not already_installed.stat.exists
+
+  - name: "{{ pypython_310_data.version }} | Create python_major_version symlink"
+    become: true
+    file:
+      src={{ python_310.install }}
+      dest='{{ base_install_folder }}/python{{ python_310.major_version }}'
+      state=link
+    when: should_install and not already_installed.stat.exists
+      
+  - name: add alternative
+    community.general.alternatives:
+      name: python3
+      link: /usr/bin/python3
+      path: "{{ python_310.bin }}"

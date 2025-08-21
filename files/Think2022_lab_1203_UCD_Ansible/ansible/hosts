@@ -1,0 +1,16 @@
+[target_hosts]
+rhserv1 ansible_host=10.80.80.1 ansible_port=22 ansible_user=sysadmin
+rhserv2 ansible_host=10.80.80.2 ansible_port=22 ansible_user=sysadmin
+
+[ucd_server]
+think22.1203.lab ansible_host=10.80.80.80 ansible_port=9187 ansible_user=sysadmin
+localhost ansible_host=localhost ansible_user=sysadmin
+
+[db_server]
+#think22.1203.lab ansible_host=10.80.80.80 ansible_port=9187 ansible_user=sysadmin
+rhserv1 ansible_host=10.80.80.1 ansible_port=22 ansible_user=sysadmin
+rhserv2 ansible_host=10.80.80.2 ansible_port=22 ansible_user=sysadmin
+
+[ucd_agent]
+rhserv1 ansible_host=10.80.80.1 ansible_port=22 ansible_user=sysadmin
+rhserv2 ansible_host=10.80.80.2 ansible_port=22 ansible_user=sysadmin

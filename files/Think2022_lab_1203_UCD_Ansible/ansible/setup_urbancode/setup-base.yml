@@ -1,0 +1,39 @@
+---
+- name: setup base os requirements
+  hosts: db_server
+  become: yes
+  tasks:
+  - name: include variables from group_vars
+    include_vars:
+      dir: group_vars
+
+  - name: include variables from vars
+    include_vars:
+      dir: vars
+  
+  roles:
+    - role: geerlingguy.mysql
+
+  post_tasks:
+    - name: create jpetstore databaes
+      mysql_db:
+        name: "{{ jpetstore_db.name }}_{{ item.key}}" 
+        encoding: utf8
+        collation: utf8_bin
+        state: present
+      loop: "{{ lookup('dict', demo_target_environment_vars) }}"
+    
+    - name: create jpetstore user
+      mysql_user:
+        name: "{{ jpetstore_db.user }}"
+        password: "{{ jpetstore_db.password }}"
+        host: "localhost"
+
+    - name: add grant to  jpetstore User
+      mysql_user: 
+        name: "{{ jpetstore_db.user }}" 
+        append_privs: yes
+        priv: "{{ jpetstore_db.name }}_{{ item.key}}.*:ALL,GRANT" 
+        host: "%" 
+        state: present
+      loop:  "{{ lookup('dict', demo_target_environment_vars) }}"

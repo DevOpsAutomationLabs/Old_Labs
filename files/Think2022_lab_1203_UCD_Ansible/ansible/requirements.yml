@@ -1,0 +1,7 @@
+---
+roles:
+  - name: geerlingguy.ansible
+  - name: geerlingguy.repo-epel
+  - name: robertdebock.update
+  - name: geerlingguy.mysql
+  

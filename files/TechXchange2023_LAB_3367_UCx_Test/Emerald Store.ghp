@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<_c buildID="I20230608_1131" certificateAuthority="KEY_1024_BITS"
+    comments="Project created on August 8, 2023"
+    creationVersion="10.5.3" domain="default" extDocPrefix=""
+    name="Emerald Store" owner="win10"
+    rulesCacheUri="%%PROJECT/ROOT%%Rules"
+    updateResultsDbOnItemChange="false" uuid="00000189-d7d4-db9e-0000-44dd767382d0">
+    <rootEnvironmentConfig isOverridingSecretsNamespace="false" overridingSecretsNamespace="">
+        <environmentVariable evdescription="" key="HOST" value=""/>
+        <environmentVariable evdescription="" key="IP" value=""/>
+        <environmentVariable evdescription="" key="PORT" value=""/>
+        <environmentVariable evdescription="" key="PREFIX" value=""/>
+    </rootEnvironmentConfig>
+    <dateTimeConfig date="yyyy/MM/dd" dateTime="dd-MMM-yyyy HH:mm:ss" time="HH:mm:ss.SSS"/>
+    <serverSettings ghRepositoryURL="https://localhost:5443/RTCP"
+        trustSource="INBUILT_CA" trustStorePath="">
+        <dbConnectionParameters maxConnections="5" poolName="DefaultPoolName">
+            <connectionParams ZOSEnv="false"
+                dpsHost="http://&lt;hostname>:&lt;port>/api/v1/profile"
+                dpsOption="false" dpsPass="#com.ghc.1!180e" dpsUser=""
+                driverClass="" password="#com.ghc.1!aac4" schema=""
+                url="" useSsl="false" user="">
+                <dpsSsl useSsl="false"/>
+                <stubSettings maxProcCallCount="10000"
+                    maxResultSetRowCount="10000" maxRowCount="10000"
+                    password="#com.ghc.1!ecbe"
+                    procedureLearningBehaviour="1" schema="" url=""
+                    useIntegratedDB="true" useSsl="false" user=""/>
+                <storedProcedureFilter catalogFilterEnabled="false"
+                    catalogFilterPattern=""
+                    procedureFilterEnabled="false"
+                    procedureFilterPattern="" schemaFilterEnabled="true"
+                    schemaFilterPattern=""
+                    storedProceduresRetrievalEnabled="false" useConnectionUsername="true"/>
+                <timestampFormatting timestampFormatZero="false"
+                    timestampFormattingEnabled="false" timestampPrecision="9"/>
+                <proxy useProxy="false"/>
+            </connectionParams>
+        </dbConnectionParameters>
+        <automationServer enabled="false" hostname="" port="443"
+            projectId="-1" projectName="--No Project Selected--"
+            publishResults="false" trustSource="TRUST_ALL"
+            trustStorePassword="#com.ghc.1!facd" trustStorePath=""/>
+    </serverSettings>
+    <permissionsSettings ADtrustSource="NONE"
+        ADtrustStorePassword="#com.ghc.1!8166" ADtrustStorePath=""
+        autoLogin="true" host="RTW1053"
+        permFactId="ldap.permissions.factory.none" port="389" pswd="3CGbC7ZUP1XmaSr6oPQ6scAprYzFZDeniKJn0cZKgeQ=$aQbfBFPdNdP4ZdBB2nUaCHnLkNKK+epR/0fo+mY+m74="/>
+</_c>

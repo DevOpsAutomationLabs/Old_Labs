@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<editableResource createdTimestamp="1691543312020" createdUser="win10"
+    id="-f0891de:189d7d4e2b1:-7e62"
+    selfDescribing="velocity2.ibmdevops.com (169.48.27.124) - Windows Performance Monitor (default)"
+    type="probe_resource" updatedTimestamp="1691543312020"
+    updatedUser="win10" version="1.0">
+    <loggingConfiguration debug="false" resultWriterLoggingLevel="FULL" writeStubEventsToDB="false"/>
+    <resourceConfig defaultFlag="true" name="default"
+        physicalResourceID="-f0891de:189d7d4e2b1:-7e71" probeID="ghviewer.plugin.perfmon">
+        <PerfMonDatasource configuration="default"/>
+    </resourceConfig>
+</editableResource>

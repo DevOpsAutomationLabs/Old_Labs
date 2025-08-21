@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<editableResource createdTimestamp="1696368729769" createdUser="win10"
+    id="60174bf4:18ab690ce64:-3935" type="environment_resource"
+    updatedTimestamp="1741290028086" updatedUser="win10" version="1.0">
+    <loggingConfiguration debug="false" resultWriterLoggingLevel="FULL" writeStubEventsToDB="false"/>
+    <resourceConfig isOverridingSecretsNamespace="false" overridingSecretsNamespace="">
+        <environmentVariable evdescription="" key="HOST" value=""/>
+        <environmentVariable evdescription="" key="IP" value="169.61.33.226"/>
+        <environmentVariable evdescription="" key="PORT" value=""/>
+        <evbindings>
+            <evbinding evLogicalItemId="-f0891de:189d7d4e2b1:-7e1d" evPhysicalItemId="27d20596:18a8ad0829d:-7e48"/>
+            <evbinding evLogicalItemId="7854a8c2:1956c4ced8b:-7e21" evPhysicalItemId="7854a8c2:1956c4ced8b:-7e20"/>
+        </evbindings>
+    </resourceConfig>
+</editableResource>

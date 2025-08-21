@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<editableResource createdTimestamp="1694549684898" createdUser="win10"
+    id="60174bf4:18a8ae2650e:-7bfb"
+    selfDescribing="Identity Store [%%PROJECT/ROOT_DIRECTORY%%/rtas-cloud.jks]"
+    type="identity_store_resource" updatedTimestamp="1694549684898"
+    updatedUser="win10" version="1.0">
+    <loggingConfiguration debug="false" resultWriterLoggingLevel="FULL" writeStubEventsToDB="false"/>
+    <resourceConfig
+        keystoreUrl="%%PROJECT/ROOT_DIRECTORY%%/rtas-cloud.jks" password="#com.ghc.1!58c64475E346A2F972621166552C0CAF6A55">
+        <KeyAliases entry0="cn=rtas.ibmdevops.com, o=rtas.ibmdevops.com"/>
+        <KeyPasswords entry0="#com.ghc.1!4989"/>
+    </resourceConfig>
+</editableResource>

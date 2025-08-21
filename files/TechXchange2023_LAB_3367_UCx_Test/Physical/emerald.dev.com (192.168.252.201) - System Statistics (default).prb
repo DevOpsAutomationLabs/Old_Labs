@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<editableResource createdTimestamp="1691695151657" createdUser="win10"
+    id="-5246b004:189e0d628e5:-7d00"
+    selfDescribing="emerald.dev.com (192.168.252.201) - System Statistics (default)"
+    type="probe_resource" updatedTimestamp="1691695151657"
+    updatedUser="win10" version="1.0">
+    <loggingConfiguration debug="false" resultWriterLoggingLevel="FULL" writeStubEventsToDB="false"/>
+    <resourceConfig defaultFlag="true" name="default"
+        physicalResourceID="-5246b004:189e0d628e5:-7d06" probeID="plugin.custom.SysStat">
+        <SysStatDatasource allProcesses="true" configuration="default"/>
+    </resourceConfig>
+</editableResource>

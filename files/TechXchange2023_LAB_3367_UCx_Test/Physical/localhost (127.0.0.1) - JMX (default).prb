@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<editableResource createdTimestamp="1691543248734" createdUser="win10"
+    id="-f0891de:189d7d4e2b1:-7eaa"
+    selfDescribing="localhost (127.0.0.1) - JMX (default)"
+    type="probe_resource" updatedTimestamp="1691543248734"
+    updatedUser="win10" version="1.0">
+    <loggingConfiguration debug="false" resultWriterLoggingLevel="FULL" writeStubEventsToDB="false"/>
+    <resourceConfig defaultFlag="true" name="default"
+        physicalResourceID="-f0891de:189d7d4e2b1:-7eb2" probeID="ghviewer.plugin.jmx">
+        <JmxDatasource configuration="default"/>
+    </resourceConfig>
+</editableResource>
